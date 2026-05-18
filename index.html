@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王小明 | AI 工程師履歷</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      color: #f4f6fb;
+      background: radial-gradient(circle at 10% 10%, rgba(109, 128, 255, 0.28), transparent 25%),
+                  radial-gradient(circle at 90% 0%, rgba(255, 145, 208, 0.16), transparent 22%),
+                  linear-gradient(180deg, #05091c 0%, #080e22 38%, #0b1431 100%);
+      font-family: "SF Pro Text", "Inter", "Noto Sans TC", system-ui, sans-serif;
+      scrollbar-color: rgba(255,255,255,0.24) transparent;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      background-color: #05091c;
+      color: #eef2ff;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 15%, rgba(97, 163, 255, 0.12), transparent 24%),
+                  radial-gradient(circle at 75% 5%, rgba(255, 128, 198, 0.14), transparent 20%),
+                  radial-gradient(circle at 60% 60%, rgba(163, 114, 255, 0.08), transparent 22%);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 120px 0 80px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 16px;
+      z-index: 2;
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 32px;
+      border-radius: 999px;
+      backdrop-filter: blur(22px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc a {
+      white-space: nowrap;
+      color: #f8f9ff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 0.95rem;
+      backdrop-filter: blur(16px);
+    }
+
+    .toc a:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero {
+      display: grid;
+      gap: 32px;
+      padding: 40px 32px;
+      border-radius: 32px;
+      backdrop-filter: blur(24px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 40px 120px rgba(15, 26, 76, 0.24);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(144, 211, 255, 0.28), rgba(255, 160, 242, 0.24));
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 18px 40px rgba(21, 40, 83, 0.28);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero-meta {
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -0.04em;
+    }
+
+    .hero-subtitle {
+      margin: 12px 0 0;
+      max-width: 760px;
+      font-size: 1.05rem;
+      color: rgba(244, 246, 251, 0.84);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #f4f6fb;
+      font-size: 0.95rem;
+      backdrop-filter: blur(14px);
+    }
+
+    section {
+      margin-top: 36px;
+      padding: 32px;
+      border-radius: 32px;
+      backdrop-filter: blur(24px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 90px rgba(8, 19, 52, 0.18);
+    }
+
+    section + section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: rgba(244, 246, 251, 0.72);
+      font-size: 0.95rem;
+    }
+
+    .about-content p {
+      margin: 0 0 18px;
+      max-width: 780px;
+      color: rgba(244,246,251,0.88);
+      font-size: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .about-card {
+      padding: 18px 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(244,246,251,0.9);
+      font-size: 0.96rem;
+    }
+
+    .tags-group {
+      display: grid;
+      gap: 16px;
+    }
+
+    .skill-group {
+      padding: 20px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .skill-group:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px rgba(18, 35, 74, 0.18);
+      background: rgba(255,255,255,0.10);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color: #eff3ff;
+      font-size: 0.92rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+      border-radius: 999px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 16px 18px 18px 32px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 20px 45px rgba(10, 24, 53, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 68px rgba(10, 24, 53, 0.24);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 24px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #b5d3ff;
+      box-shadow: 0 0 0 6px rgba(181, 211, 255, 0.14), 0 0 18px rgba(181, 211, 255, 0.22);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    .timeline-item h4 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .timeline-item p {
+      margin: 0 10px 12px 0;
+      color: rgba(244,246,251,0.82);
+      font-size: 0.96rem;
+    }
+
+    .timeline-item .meta {
+      color: rgba(244,246,251,0.66);
+      font-size: 0.9rem;
+    }
+
+    .timeline-item ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: rgba(244,246,251,0.86);
+      font-size: 0.95rem;
+      list-style: disc;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 70px rgba(11, 24, 52, 0.22);
+      background: rgba(255,255,255,0.10);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .card h4 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: rgba(244,246,251,0.82);
+      font-size: 0.95rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color: #eef2ff;
+      text-decoration: none;
+      font-size: 0.96rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+      text-align: center;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        width: min(100%, calc(100% - 24px));
+        padding-top: 100px;
+      }
+
+      .hero {
+        padding: 28px 20px;
+      }
+
+      .hero-top {
+        gap: 18px;
+      }
+
+      .about-grid,
+      .card-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 26px 18px;
+      }
+
+      .toc {
+        top: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        border-radius: 24px;
+      }
+
+      section {
+        border-radius: 24px;
+      }
+
+      .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-subtitle,
+      .about-content p,
+      .timeline-item p,
+      .card p {
+        font-size: 0.98rem;
+      }
+
+      .toc {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .toc a {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="toc" aria-label="頁面導覽">
+      <a href="#about">關於</a>
+      <a href="#skills">技能</a>
+      <a href="#education">學歷</a>
+      <a href="#experience">經歷</a>
+      <a href="#awards">獎項</a>
+      <a href="#projects">作品</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-top">
+        <div class="avatar">王</div>
+        <div class="hero-meta">
+          <h1 class="hero-title">王小明</h1>
+          <p class="hero-subtitle">AI 工程師候選人，擅長把數據洞察轉成產品模型，目標進入 FinTech / 顧問業 / 科技業團隊。</p>
+          <div class="hero-tags">
+            <span class="pill">AI Engineer</span>
+            <span class="pill">FinTech</span>
+            <span class="pill">顧問業</span>
+            <span class="pill">科技業</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">關於我</h2>
+          <p class="section-subtitle">簡潔介紹候選人專業背景與求職方向。</p>
+        </div>
+      </div>
+      <div class="about-content">
+        <p>我是中原大學資訊管理系的學生，對 AI 與產品問題特別敏感。喜歡用資料和模型去拆解真實商業需求，並將技術轉成清晰的工程方案。</p>
+        <p>我習慣把專案規劃成可執行的迭代，結合同理心與事實驗證，讓團隊與客戶都能快速看到進展。我的目標是加入重視 AI 工具導入、注重效能與用戶體驗的科技團隊。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card"><strong>求職方向</strong><br>AI 工程師 / FinTech / 顧問業 / 科技業</div>
+        <div class="about-card"><strong>所在地</strong><br>台灣・中部</div>
+        <div class="about-card"><strong>語言</strong><br>中文 / 英文 / 客語</div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">核心技能</h2>
+          <p class="section-subtitle">以 2026 年職場需求整理的技能分類。</p>
+        </div>
+      </div>
+      <div class="tags-group">
+        <div class="skill-group">
+          <h3>💻 程式</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Swift</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>🤖 AI 協作工具</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Gemini</span>
+            <span class="skill-tag">ChatGPT</span>
+            <span class="skill-tag">GitHub Copilot</span>
+            <span class="skill-tag">AI spec driven coding</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>📊 專案管理</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">GitHub 專案控管</span>
+            <span class="skill-tag">版本控制</span>
+            <span class="skill-tag">敏捷迭代</span>
+            <span class="skill-tag">專案流程規劃</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>🏢 語言</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">中文</span>
+            <span class="skill-tag">英文</span>
+            <span class="skill-tag">客語</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>🌱 軟實力</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">自主學習</span>
+            <span class="skill-tag">跨團隊協作</span>
+            <span class="skill-tag">問題拆解</span>
+            <span class="skill-tag">校外服務</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">學歷</h2>
+          <p class="section-subtitle">Timeline 形式呈現教育背景。</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>中原大學 資訊管理學系</h4>
+          <p class="meta">2022 - 2026（預計）</p>
+          <p>專注 AI / 資料分析、系統開發與產品設計。同時參與校外服務與專案實作。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>高雄市立中學</h4>
+          <p class="meta">2019 - 2022</p>
+          <p>理工背景，打下程式與數理基礎，養成分析問題的習慣。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">經歷</h2>
+          <p class="section-subtitle">實作經歷與量化成果。</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>AI 個人專案</h4>
+          <p class="meta">2025 / SwiftUI + GitHub</p>
+          <ul>
+            <li>開發「Memorize 卡牌比對」App，完成翻牌、比對、勝利判斷三大核心邏輯。</li>
+            <li>建立 MVVM 資料模型，分離 UI 與資料，提升維護性與擴展性。</li>
+            <li>統一使用 GitHub 版本控管，累積 30+ commit，建立個人開發流程。</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <h4>Landmark 地標景點介紹 App</h4>
+          <p class="meta">2024 / iOS App 開發</p>
+          <ul>
+            <li>實作景點列表與詳細頁雙層瀏覽，提升使用者探索效率。</li>
+            <li>串接資料綁定，將畫面更新延遲控制在 1 frame 內。</li>
+            <li>設計直覺式交互流程，讓新使用者 3 次點擊內找到景點。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">競賽獎項</h2>
+          <p class="section-subtitle">成就卡片展示。</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="badge">🏅 校園 AI Hackathon 優勝</div>
+          <h4>AI 應用設計獎</h4>
+          <p>帶領團隊以金融詐欺偵測模型拿下校內比賽優勝。</p>
+        </article>
+        <article class="card">
+          <div class="badge">🥇 全國程式設計競賽</div>
+          <h4>資料結構組</h4>
+          <p>在決賽中取得前 10 名，展現快速演算法思考能力。</p>
+        </article>
+        <article class="card">
+          <div class="badge">✨ 服務學習獎</div>
+          <h4>校外志工實作</h4>
+          <p>協助社區活動設計報名系統，提升流程效率 25%。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">作品集</h2>
+          <p class="section-subtitle">展示個人專案與技術亮點。</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h4>Memorize 卡牌比對</h4>
+          <p>SwiftUI 遊戲專案，實作可互動翻牌與勝利判斷機制。</p>
+        </article>
+        <article class="card">
+          <h4>Landmark 景點介紹 App</h4>
+          <p>雙層瀏覽介面與資料綁定，提升資訊檢索可用性。</p>
+        </article>
+        <article class="card">
+          <h4>AI 產品規劃筆記</h4>
+          <p>結合 ROCE prompt engineering，產出可執行 product spec。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">聯絡</h2>
+          <p class="section-subtitle">直接透過以下方式連絡我。</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-button" href="mailto:hello@example.com">✉️ Email</a>
+        <a class="contact-button" href="https://github.com/example" target="_blank" rel="noreferrer">🐙 GitHub</a>
+        <a class="contact-button" href="https://www.linkedin.com/in/example" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+        <a class="contact-button" href="https://www.instagram.com/example" target="_blank" rel="noreferrer">📸 IG</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
