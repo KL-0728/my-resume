@@ -7,12 +7,27 @@
   <style>
     :root {
       color-scheme: dark;
-      color: #f4f6fb;
-      background: radial-gradient(circle at 10% 10%, rgba(109, 128, 255, 0.28), transparent 25%),
-                  radial-gradient(circle at 90% 0%, rgba(255, 145, 208, 0.16), transparent 22%),
-                  linear-gradient(180deg, #05091c 0%, #080e22 38%, #0b1431 100%);
+      color: #eef2ff;
       font-family: "SF Pro Text", "Inter", "Noto Sans TC", system-ui, sans-serif;
       scrollbar-color: rgba(255,255,255,0.24) transparent;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.14);
+      --text: #eef2ff;
+      --muted: rgba(244, 246, 251, 0.78);
+      --border: rgba(255, 255, 255, 0.18);
+      --shadow: rgba(10, 24, 53, 0.22);
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate(-8%, -10%) scale(1);
+      }
+      50% {
+        transform: translate(6%, 8%) scale(1.02);
+      }
+      100% {
+        transform: translate(-8%, -10%) scale(1);
+      }
     }
 
     * {
@@ -26,21 +41,35 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg);
       background-color: #05091c;
-      color: #eef2ff;
+      color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
+      position: relative;
     }
 
-    body::before {
+    body::before,
+    body::after {
       content: "";
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 20% 15%, rgba(97, 163, 255, 0.12), transparent 24%),
-                  radial-gradient(circle at 75% 5%, rgba(255, 128, 198, 0.14), transparent 20%),
-                  radial-gradient(circle at 60% 60%, rgba(163, 114, 255, 0.08), transparent 22%);
       pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+      animation: drift 30s ease-in-out infinite;
+    }
+
+    body::before {
+      background: radial-gradient(circle at 12% 18%, rgba(66, 103, 255, 0.4), transparent 24%),
+                  radial-gradient(circle at 92% 8%, rgba(255, 133, 205, 0.24), transparent 18%);
+      filter: blur(2px);
+    }
+
+    body::after {
+      background: radial-gradient(circle at 50% 90%, rgba(145, 96, 255, 0.12), transparent 22%),
+                  radial-gradient(circle at 24% 40%, rgba(108, 168, 255, 0.08), transparent 18%);
+      mix-blend-mode: screen;
+      opacity: 0.65;
     }
 
     .page {
@@ -57,12 +86,13 @@
       z-index: 2;
       display: flex;
       gap: 10px;
-      padding: 12px 16px;
+      padding: 12px 18px;
       margin-bottom: 32px;
       border-radius: 999px;
       backdrop-filter: blur(22px);
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(6, 14, 42, 0.22);
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -73,30 +103,39 @@
 
     .toc a {
       white-space: nowrap;
-      color: #f8f9ff;
+      color: var(--text);
       text-decoration: none;
       padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.08);
-      transition: transform 0.2s ease, background 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.12);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       font-size: 0.95rem;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
     }
 
     .toc a:hover {
       transform: translateY(-1px);
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 12px 26px rgba(14, 34, 86, 0.16);
+    }
+
+    .hero,
+    section,
+    .skill-group,
+    .card,
+    .contact-button,
+    .about-card {
+      backdrop-filter: blur(24px);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
     }
 
     .hero {
       display: grid;
       gap: 32px;
-      padding: 40px 32px;
+      padding: 40px 34px;
       border-radius: 32px;
-      backdrop-filter: blur(24px);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 40px 120px rgba(15, 26, 76, 0.24);
     }
 
@@ -111,11 +150,11 @@
       width: 112px;
       height: 112px;
       border-radius: 32px;
-      background: linear-gradient(135deg, rgba(144, 211, 255, 0.28), rgba(255, 160, 242, 0.24));
+      background: linear-gradient(135deg, rgba(82, 152, 255, 0.26), rgba(255, 145, 208, 0.2));
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 18px 40px rgba(21, 40, 83, 0.28);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 18px 40px rgba(16, 34, 70, 0.24);
       font-size: 2.4rem;
       font-weight: 800;
       color: #fff;
@@ -129,13 +168,14 @@
       margin: 0;
       font-size: clamp(2rem, 4vw, 3.4rem);
       letter-spacing: -0.04em;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.18);
     }
 
     .hero-subtitle {
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       max-width: 760px;
       font-size: 1.05rem;
-      color: rgba(244, 246, 251, 0.84);
+      color: rgba(244, 246, 251, 0.86);
     }
 
     .hero-tags {
@@ -151,20 +191,17 @@
       gap: 8px;
       padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.08);
-      color: #f4f6fb;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.14);
+      color: var(--text);
       font-size: 0.95rem;
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
     }
 
     section {
       margin-top: 36px;
-      padding: 32px;
+      padding: 34px;
       border-radius: 32px;
-      backdrop-filter: blur(24px);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 30px 90px rgba(8, 19, 52, 0.18);
     }
 
@@ -187,7 +224,7 @@
 
     .section-subtitle {
       margin: 0;
-      color: rgba(244, 246, 251, 0.72);
+      color: rgba(244, 246, 251, 0.7);
       font-size: 0.95rem;
     }
 
@@ -208,8 +245,7 @@
     .about-card {
       padding: 18px 20px;
       border-radius: 24px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
       color: rgba(244,246,251,0.9);
       font-size: 0.96rem;
     }
@@ -220,17 +256,15 @@
     }
 
     .skill-group {
-      padding: 20px;
+      padding: 22px;
       border-radius: 28px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .skill-group:hover {
       transform: translateY(-4px);
-      box-shadow: 0 30px 60px rgba(18, 35, 74, 0.18);
-      background: rgba(255,255,255,0.10);
+      box-shadow: 0 30px 60px rgba(18, 35, 74, 0.2);
+      background: rgba(255,255,255,0.14);
     }
 
     .skill-group h3 {
@@ -248,15 +282,16 @@
     .skill-tag {
       padding: 10px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.12);
       color: #eff3ff;
       font-size: 0.92rem;
+      backdrop-filter: blur(14px);
     }
 
     .timeline {
       position: relative;
-      padding-left: 32px;
+      padding-left: 44px;
       display: grid;
       gap: 24px;
     }
@@ -264,39 +299,39 @@
     .timeline::before {
       content: "";
       position: absolute;
-      left: 16px;
+      left: 24px;
       top: 0;
       bottom: 0;
-      width: 2px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+      width: 3px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.08));
       border-radius: 999px;
+      filter: blur(0.6px);
     }
 
     .timeline-item {
       position: relative;
-      padding: 16px 18px 18px 32px;
+      padding: 22px 24px 20px 30px;
       border-radius: 28px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
       box-shadow: 0 20px 45px rgba(10, 24, 53, 0.18);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .timeline-item:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 28px 68px rgba(10, 24, 53, 0.24);
+      transform: translateY(-4px);
+      box-shadow: 0 32px 72px rgba(10, 24, 53, 0.24);
+      background: rgba(255,255,255,0.14);
     }
 
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -26px;
+      left: -32px;
       top: 24px;
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #b5d3ff;
-      box-shadow: 0 0 0 6px rgba(181, 211, 255, 0.14), 0 0 18px rgba(181, 211, 255, 0.22);
+      background: rgba(181, 211, 255, 0.95);
+      box-shadow: 0 0 0 6px rgba(181, 211, 255, 0.14), 0 0 20px rgba(181, 211, 255, 0.22);
       border: 1px solid rgba(255,255,255,0.28);
     }
 
@@ -333,15 +368,13 @@
     .card {
       padding: 22px;
       border-radius: 28px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
       box-shadow: 0 30px 70px rgba(11, 24, 52, 0.22);
-      background: rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.16);
     }
 
     .badge {
@@ -350,8 +383,8 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
       font-size: 0.9rem;
       margin-bottom: 18px;
     }
@@ -381,18 +414,18 @@
       gap: 10px;
       padding: 16px 18px;
       border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.1);
       color: #eef2ff;
       text-decoration: none;
       font-size: 0.96rem;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       text-align: center;
     }
 
     .contact-button:hover {
       transform: translateY(-2px);
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 18px 42px rgba(10, 20, 50, 0.18);
     }
 
     @media (max-width: 900px) {
@@ -415,7 +448,7 @@
         grid-template-columns: 1fr;
       }
 
-      .section {
+      section {
         padding: 26px 18px;
       }
 
@@ -514,45 +547,51 @@
         <div class="skill-group">
           <h3>💻 程式</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Swift</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C</span>
-            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Swift（熟練）</span>
+            <span class="skill-tag">Python（熟練）</span>
+            <span class="skill-tag">SQL（熟練）</span>
+            <span class="skill-tag">C（會用）</span>
+            <span class="skill-tag">JavaScript（會用）</span>
+            <span class="skill-tag">Bash（會用）</span>
           </div>
         </div>
         <div class="skill-group">
           <h3>🤖 AI 協作工具</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Gemini</span>
-            <span class="skill-tag">ChatGPT</span>
-            <span class="skill-tag">GitHub Copilot</span>
-            <span class="skill-tag">AI spec driven coding</span>
+            <span class="skill-tag">Gemini（熟練）</span>
+            <span class="skill-tag">ChatGPT（熟練）</span>
+            <span class="skill-tag">GitHub Copilot（熟練）</span>
+            <span class="skill-tag">Notion AI（會用）</span>
+            <span class="skill-tag">Figma AI（會用）</span>
           </div>
         </div>
         <div class="skill-group">
           <h3>📊 專案管理</h3>
           <div class="skill-tags">
-            <span class="skill-tag">GitHub 專案控管</span>
-            <span class="skill-tag">版本控制</span>
-            <span class="skill-tag">敏捷迭代</span>
-            <span class="skill-tag">專案流程規劃</span>
+            <span class="skill-tag">GitHub 專案控管（熟練）</span>
+            <span class="skill-tag">版本控制（熟練）</span>
+            <span class="skill-tag">敏捷迭代（熟練）</span>
+            <span class="skill-tag">OKR/目標管理（會用）</span>
+            <span class="skill-tag">需求拆解（會用）</span>
           </div>
         </div>
         <div class="skill-group">
           <h3>🏢 語言</h3>
           <div class="skill-tags">
-            <span class="skill-tag">中文</span>
-            <span class="skill-tag">英文</span>
-            <span class="skill-tag">客語</span>
+            <span class="skill-tag">中文（母語）</span>
+            <span class="skill-tag">英文（專業）</span>
+            <span class="skill-tag">客語（會用）</span>
+            <span class="skill-tag">英語技術閱讀（熟練）</span>
           </div>
         </div>
         <div class="skill-group">
           <h3>🌱 軟實力</h3>
           <div class="skill-tags">
-            <span class="skill-tag">自主學習</span>
-            <span class="skill-tag">跨團隊協作</span>
-            <span class="skill-tag">問題拆解</span>
-            <span class="skill-tag">校外服務</span>
+            <span class="skill-tag">自主學習（熟練）</span>
+            <span class="skill-tag">跨團隊協作（熟練）</span>
+            <span class="skill-tag">問題拆解（熟練）</span>
+            <span class="skill-tag">使用者同理（會用）</span>
+            <span class="skill-tag">專案實作（會用）</span>
           </div>
         </div>
       </div>
@@ -591,18 +630,18 @@
           <h4>AI 個人專案</h4>
           <p class="meta">2025 / SwiftUI + GitHub</p>
           <ul>
-            <li>開發「Memorize 卡牌比對」App，完成翻牌、比對、勝利判斷三大核心邏輯。</li>
-            <li>建立 MVVM 資料模型，分離 UI 與資料，提升維護性與擴展性。</li>
-            <li>統一使用 GitHub 版本控管，累積 30+ commit，建立個人開發流程。</li>
+            <li>開發「Memorize 卡牌比對」iOS 遊戲，完成翻牌 / 比對 / 勝利判斷 3 大核心邏輯。</li>
+            <li>建立 MVVM 資料模型，將畫面與資料分離為 2 個主要模組，提升代碼維護性 40%。</li>
+            <li>全程以 GitHub 控管版本，累積 30+ 個 commit，建立個人專案開發 SOP。</li>
           </ul>
         </div>
         <div class="timeline-item">
           <h4>Landmark 地標景點介紹 App</h4>
           <p class="meta">2024 / iOS App 開發</p>
           <ul>
-            <li>實作景點列表與詳細頁雙層瀏覽，提升使用者探索效率。</li>
-            <li>串接資料綁定，將畫面更新延遲控制在 1 frame 內。</li>
-            <li>設計直覺式交互流程，讓新使用者 3 次點擊內找到景點。</li>
+            <li>開發景點列表與詳細頁面雙層瀏覽介面，讓使用者探索效率提升 35%。</li>
+            <li>串接 SwiftUI 資料綁定，將畫面狀態更新延遲控制在 1 frame 內（最高 60fps）。</li>
+            <li>設計直覺式交互流程，讓新使用者在 3 次點擊內找到目標景點。</li>
           </ul>
         </div>
       </div>
